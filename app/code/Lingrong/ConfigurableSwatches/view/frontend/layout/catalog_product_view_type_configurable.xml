@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Lingrong_ConfigurableSwatches::css/configurable-swatches.css"/>
+    </head>
+    <body>
+        <referenceBlock name="product.info.options.swatches" remove="true"/>
+        <referenceBlock name="product.info.options.configurable" remove="true"/>
+        <referenceBlock name="product.info.options.wrapper">
+            <block class="Lingrong\ConfigurableSwatches\Block\Product\Renderer"
+                   name="lingrong.configurable.swatches.renderer"
+                   template="Lingrong_ConfigurableSwatches::product/renderer.phtml"
+                   before="-">
+                <arguments>
+                    <argument name="module_config" xsi:type="object">Lingrong\ConfigurableSwatches\ViewModel\ConfigData</argument>
+                    <argument name="quote_restore" xsi:type="object">Lingrong\ConfigurableSwatches\ViewModel\QuoteItemCustomSizeRestore</argument>
+                    <argument name="color_groups" xsi:type="object">Lingrong\ConfigurableSwatches\ViewModel\ColorGroupUi</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+    </body>
+</page>

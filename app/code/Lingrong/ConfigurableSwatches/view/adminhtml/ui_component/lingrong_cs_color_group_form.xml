@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">lingrong_cs_color_group_form.lingrong_cs_color_group_form_data_source</item>
+        </item>
+        <item name="label" xsi:type="string" translate="true">Swatch Color Group</item>
+        <item name="template" xsi:type="string">templates/form/collapsible</item>
+    </argument>
+    <settings>
+        <namespace>lingrong_cs_color_group_form</namespace>
+        <dataScope>data</dataScope>
+        <deps>
+            <dep>lingrong_cs_color_group_form.lingrong_cs_color_group_form_data_source</dep>
+        </deps>
+        <buttons>
+            <button name="back" class="Lingrong\ConfigurableSwatches\Block\Adminhtml\ColorGroup\Edit\BackButton"/>
+            <button name="delete" class="Lingrong\ConfigurableSwatches\Block\Adminhtml\ColorGroup\Edit\DeleteButton"/>
+            <button name="save" class="Lingrong\ConfigurableSwatches\Block\Adminhtml\ColorGroup\Edit\SaveButton"/>
+        </buttons>
+    </settings>
+    <dataSource name="lingrong_cs_color_group_form_data_source">
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+        <settings>
+            <submitUrl path="lingrong_cs/color_group/save"/>
+        </settings>
+        <dataProvider class="Lingrong\ConfigurableSwatches\Ui\DataProvider\ColorGroup\Form\DataProvider"
+                      name="lingrong_cs_color_group_form_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>group_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <fieldset name="general" sortOrder="10">
+        <settings>
+            <label translate="true">General</label>
+        </settings>
+        <field name="group_id" formElement="input">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">lingrong_color_group</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <visible>false</visible>
+                <dataScope>group_id</dataScope>
+            </settings>
+        </field>
+        <field name="attribute_code" sortOrder="10" formElement="input">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">lingrong_color_group</item>
+                    <item name="default" xsi:type="string">color</item>
+                </item>
+            </argument>
+            <settings>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Attribute Code</label>
+                <notice translate="true">Configurable swatch attribute code (must match Stores → Configuration or product attribute, e.g. color).</notice>
+                <dataScope>attribute_code</dataScope>
+            </settings>
+        </field>
+        <field name="group_code" sortOrder="20" formElement="input">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">lingrong_color_group</item>
+                </item>
+            </argument>
+            <settings>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Group Code</label>
+                <notice translate="true">Lowercase letters, numbers and underscores only (e.g. pink).</notice>
+                <dataScope>group_code</dataScope>
+            </settings>
+        </field>
+        <field name="label" sortOrder="30" formElement="input">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">lingrong_color_group</item>
+                </item>
+            </argument>
+            <settings>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Group Label</label>
+                <notice translate="true">Shown in the storefront color group sidebar (e.g. Pink).</notice>
+                <dataScope>label</dataScope>
+            </settings>
+        </field>
+        <field name="sort_order" sortOrder="40" formElement="input">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">lingrong_color_group</item>
+                    <item name="default" xsi:type="number">0</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>number</dataType>
+                <label translate="true">Sort Order</label>
+                <dataScope>sort_order</dataScope>
+            </settings>
+        </field>
+        <field name="representative_option_id" sortOrder="50" formElement="input">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">lingrong_color_group</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Representative Option ID</label>
+                <notice translate="true">Optional. eav_attribute_option.option_id used for the group icon in the sidebar. Leave empty to use the first color in the list.</notice>
+                <dataScope>representative_option_id</dataScope>
+            </settings>
+        </field>
+        <field name="option_ids" sortOrder="60" formElement="textarea">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">lingrong_color_group</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Color Option IDs</label>
+                <notice translate="true">Comma-separated or JSON array of option_id values for this color attribute (from Stores → Attributes → Product → your color attribute).</notice>
+                <dataScope>option_ids</dataScope>
+            </settings>
+        </field>
+    </fieldset>
+</form>
