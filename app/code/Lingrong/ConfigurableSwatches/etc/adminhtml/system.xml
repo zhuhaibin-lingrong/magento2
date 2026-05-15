@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="lingrong" translate="label" sortOrder="410">
+            <label>Lingrong</label>
+        </tab>
+        <section id="lingrong_configurable_swatches" translate="label" sortOrder="910" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Configurable Swatches</label>
+            <tab>lingrong</tab>
+            <resource>Lingrong_ConfigurableSwatches::config</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="custom_size_label" translate="label comment" type="text" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Custom size option label</label>
+                    <comment>This must exactly match one option value in size attribute.</comment>
+                </field>
+                <field id="color_attribute_code" translate="label comment" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Color attribute code</label>
+                    <comment>Must match the configurable swatch attribute used for color (e.g. color). Color groups in admin apply to this attribute.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

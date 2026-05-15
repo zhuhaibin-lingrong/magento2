@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Lingrong_ConfigurableSwatches::color_group"
+             title="Swatch Color Groups"
+             translate="title"
+             module="Lingrong_ConfigurableSwatches"
+             sortOrder="95"
+             parent="Magento_Catalog::catalog"
+             action="lingrong_cs/color_group/index"
+             resource="Lingrong_ConfigurableSwatches::color_group"/>
+    </menu>
+</config>

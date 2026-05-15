@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Quote\Model\Quote\Item\ToOrderItem">
+        <plugin name="lingrong_configurable_swatches_to_order_item"
+                type="Lingrong\ConfigurableSwatches\Plugin\Quote\Item\ToOrderItemPlugin"
+                sortOrder="100"/>
+    </type>
+    <type name="Magento\Quote\Model\Quote\Item">
+        <plugin name="lingrong_configurable_swatches_compare_options_strip_additional"
+                type="Lingrong\ConfigurableSwatches\Plugin\Quote\ItemCompareOptionsPlugin"
+                sortOrder="5"/>
+    </type>
+    <type name="Magento\Quote\Model\Quote\Item\Compare">
+        <plugin name="lingrong_configurable_swatches_compare_identity"
+                type="Lingrong\ConfigurableSwatches\Plugin\Quote\Item\ComparePlugin"
+                sortOrder="10"/>
+    </type>
+    <type name="Magento\ConfigurableProduct\Model\Product\Type\Configurable">
+        <plugin name="lingrong_configurable_swatches_prepare_cart_identity"
+                type="Lingrong\ConfigurableSwatches\Plugin\Catalog\Product\Type\ConfigurablePreparePlugin"
+                sortOrder="100"/>
+    </type>
+</config>

@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="Lingrong\ConfigurableSwatches\Model\ResourceModel\ColorGroup\Grid\Collection"
+                 type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="name" xsi:type="string">lingrong_cs_color_group_listing_data_source</argument>
+            <argument name="primaryFieldName" xsi:type="string">group_id</argument>
+            <argument name="requestFieldName" xsi:type="string">id</argument>
+            <argument name="mainTable" xsi:type="string">lingrong_cs_color_group</argument>
+            <argument name="resourceModel" xsi:type="string">Lingrong\ConfigurableSwatches\Model\ResourceModel\ColorGroup</argument>
+        </arguments>
+    </virtualType>
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="lingrong_cs_color_group_listing_data_source" xsi:type="string">Lingrong\ConfigurableSwatches\Model\ResourceModel\ColorGroup\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Lingrong\ConfigurableSwatches\Ui\DataProvider\ColorGroup\Form\DataProvider">
+        <arguments>
+            <argument name="name" xsi:type="string">lingrong_cs_color_group_form_data_source</argument>
+            <argument name="primaryFieldName" xsi:type="string">group_id</argument>
+            <argument name="requestFieldName" xsi:type="string">id</argument>
+        </arguments>
+    </type>
+</config>

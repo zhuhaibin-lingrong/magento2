@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="lingrong_cs_color_group" resource="default" engine="innodb"
+           comment="Lingrong configurable swatch color groups">
+        <column xsi:type="int" name="group_id" unsigned="true" nullable="false" identity="true"/>
+        <column xsi:type="varchar" name="attribute_code" nullable="false" length="64"
+                comment="Configurable swatch attribute code (e.g. color)"/>
+        <column xsi:type="varchar" name="group_code" nullable="false" length="64" comment="Internal group code"/>
+        <column xsi:type="varchar" name="label" nullable="false" length="255" comment="Storefront group label"/>
+        <column xsi:type="smallint" name="sort_order" unsigned="false" nullable="false" identity="false" default="0"/>
+        <column xsi:type="int" name="representative_option_id" unsigned="true" nullable="true" identity="false"
+                comment="eav_attribute_option.option_id for sidebar swatch"/>
+        <column xsi:type="text" name="option_ids" nullable="false" comment="JSON list of option_id values"/>
+        <constraint xsi:type="primary" referenceId="LINGRONG_CS_COLOR_GROUP_PRIMARY">
+            <column name="group_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="LINGRONG_CS_COLOR_GROUP_ATTR_CODE_GROUP_CODE">
+            <column name="attribute_code"/>
+            <column name="group_code"/>
+        </constraint>
+        <index referenceId="LINGRONG_CS_COLOR_GROUP_ATTR_CODE" indexType="btree">
+            <column name="attribute_code"/>
+        </index>
+    </table>
+</schema>

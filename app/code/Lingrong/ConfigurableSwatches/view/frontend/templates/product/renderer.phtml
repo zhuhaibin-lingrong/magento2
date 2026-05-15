@@ -1,0 +1,83 @@
+<?php
+/** @var \Lingrong\ConfigurableSwatches\Block\Product\Renderer $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Lingrong\ConfigurableSwatches\ViewModel\ConfigData $moduleConfig */
+$_product = $block->getProduct();
+$_attributes = $block->decorateArray($block->getAllowAttributes());
+$moduleConfig = $block->getData('module_config');
+$customSizeLabel = $moduleConfig ? $moduleConfig->getCustomSizeLabel() : 'Custom Size';
+$quoteRestoreVm = $block->getData('quote_restore');
+$quoteRestoreJson = $quoteRestoreVm ? $quoteRestoreVm->getSerializedRestoreData() : '{}';
+$colorGroupsVm = $block->getData('color_groups');
+$colorGroupsJson = $colorGroupsVm ? $colorGroupsVm->getSerializedColorGroupsJson($_product) : '{"enabled":false,"groups":[],"attributeCode":""}';
+?>
+<?php if ($_product->isSaleable() && count($_attributes)) : ?>
+<div class="lcs-widget" data-role="lcs-widget" data-custom-size-label="<?= $escaper->escapeHtmlAttr($customSizeLabel) ?>">
+    <div class="lcs-native-selects lcs-hidden" aria-hidden="true">
+        <?php foreach ($_attributes as $_attribute) : ?>
+            <select name="super_attribute[<?= $escaper->escapeHtmlAttr((string) $_attribute->getAttributeId()) ?>]"
+                    data-selector="super_attribute[<?= $escaper->escapeHtmlAttr((string) $_attribute->getAttributeId()) ?>]"
+                    data-validate="{required:true}"
+                    id="attribute<?= $escaper->escapeHtmlAttr((string) $_attribute->getAttributeId()) ?>"
+                    class="super-attribute-select">
+                <option value=""><?= $escaper->escapeHtml(__('Choose an Option...')) ?></option>
+            </select>
+        <?php endforeach; ?>
+    </div>
+
+    <div class="lcs-color" data-role="lcs-color"></div>
+    <div class="lcs-size" data-role="lcs-size"></div>
+
+    <div class="lcs-custom" data-role="lcs-custom" hidden>
+        <div class="lcs-unit-toggle">
+            <label><input type="radio" name="lcs_unit" value="inch" checked> INCH</label>
+            <label><input type="radio" name="lcs_unit" value="cm"> CM</label>
+        </div>
+
+        <p class="lcs-hint"><?= $escaper->escapeHtml(__('Looking for a perfect fit? For an additional US$20, we will tailor the dress to your provided measurements.')) ?></p>
+
+        <div class="lcs-measurements">
+            <div><label><?= $escaper->escapeHtml(__('Bust')) ?></label><select data-measure="bust"></select></div>
+            <div><label><?= $escaper->escapeHtml(__('Waist')) ?></label><select data-measure="waist"></select></div>
+            <div><label><?= $escaper->escapeHtml(__('Hips')) ?></label><select data-measure="hips"></select></div>
+            <div><label><?= $escaper->escapeHtml(__('Hollow to Floor')) ?></label><select data-measure="hollow_to_floor"></select></div>
+            <div><label><?= $escaper->escapeHtml(__('Height (Bare Foot)')) ?></label><select data-measure="height"></select></div>
+            <div><label><?= $escaper->escapeHtml(__('Extra Length')) ?></label><select data-measure="extra_length"></select></div>
+        </div>
+
+        <div class="lcs-confirm">
+            <label>
+                <input type="checkbox" id="lcs_confirm_terms" value="1" />
+                <?= $escaper->escapeHtml(__('I confirm that custom size items are non-returnable, measurements are provided by me, and production follows these measurements.')) ?>
+            </label>
+        </div>
+    </div>
+
+    <input type="hidden" name="lingrong_is_custom" id="lingrong_is_custom" value="0" />
+    <input type="hidden" name="lingrong_custom_payload" id="lingrong_custom_payload" value="" />
+    <input type="hidden" name="lingrong_custom_terms" id="lingrong_custom_terms" value="0" />
+    <div class="lcs-error" data-role="lcs-error"></div>
+</div>
+
+<script type="text/x-magento-init">
+{
+    "#product_addtocart_form": {
+        "configurable": {
+            "spConfig": <?= /* @noEscape */ $block->getJsonConfig() ?>,
+            "gallerySwitchStrategy": "<?= $escaper->escapeJs($block->getVar('gallery_switch_strategy','Magento_ConfigurableProduct') ?: 'replace') ?>"
+        }
+    },
+    "[data-role=lcs-widget]": {
+        "Lingrong_ConfigurableSwatches/js/configurable-swatches": {
+            "customSizeLabel": "<?= $escaper->escapeJs($customSizeLabel) ?>",
+            "jsonSwatchConfig": <?= /* @noEscape */ $block->getJsonSwatchConfig() ?>,
+            "quoteRestore": <?= /* @noEscape */ $quoteRestoreJson ?>,
+            "colorGroups": <?= /* @noEscape */ $colorGroupsJson ?>
+        }
+    },
+    "*": {
+        "Magento_ConfigurableProduct/js/catalog-add-to-cart": {}
+    }
+}
+</script>
+<?php endif; ?>
